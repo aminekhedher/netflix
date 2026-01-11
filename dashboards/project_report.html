@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Netflix - Dashboard Insights</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --netflix-red: #E50914;
+            --deep-black: #141414;
+            --card-bg: rgba(45, 45, 45, 0.6);
+            --text-primary: #FFFFFF;
+            --text-secondary: #B3B3B3;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --success-glow: rgba(39, 174, 96, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--deep-black);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 40px 20px;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(229, 9, 20, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(229, 9, 20, 0.05) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--netflix-red);
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(229, 9, 20, 0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: rgba(229, 9, 20, 0.4);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+
+        .card h2::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: var(--netflix-red);
+            border-radius: 2px;
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #27ae60;
+            margin: 10px 0;
+            display: block;
+        }
+
+        .metric-sub {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+            margin-top: 10px;
+        }
+
+        th {
+            text-align: left;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            padding: 10px 15px;
+        }
+
+        td {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            font-size: 0.95rem;
+        }
+
+        td:first-child { border-radius: 10px 0 0 10px; }
+        td:last-child { border-radius: 0 10px 10px 0; }
+
+        .stats-list {
+            list-style: none;
+        }
+
+        .stats-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stats-item:last-child { border-bottom: none; }
+
+        .stats-label { color: var(--text-secondary); }
+        .stats-value { font-weight: 600; color: #fff; }
+
+        .footer-banner {
+            background: linear-gradient(135deg, #1f1f1f 0%, #2c3e50 100%);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            margin-top: 40px;
+        }
+
+        .footer-banner h3 {
+            color: #27ae60;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .step-list {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .step-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Mini Netflix</h1>
+            <p>Système de Recommandation • Projet Big Data MovieLens</p>
+        </header>
+        
+        <div class="grid-layout">
+            <!-- ALS Metrics -->
+            <div class="card">
+                <h2>Performance ALS</h2>
+                <div class="metric-container">
+                    <span class="metric-value">RMSE: 1.0642</span>
+                    <p class="metric-sub">Précision du modèle (Bon)</p>
+                    <p class="metric-sub" style="margin-top: 10px;">Entraîné en <strong>9.8s</strong></p>
+                </div>
+            </div>
+
+            <!-- Global Stats -->
+            <div class="card">
+                <h2>Insights Globaux</h2>
+                <ul class="stats-list">
+                    <li class="stats-item">
+                        <span class="stats-label">Total Ratings</span>
+                        <span class="stats-value">100,000</span>
+                    </li>
+                    <li class="stats-item">
+                        <span class="stats-label">Utilisateurs</span>
+                        <span class="stats-value">943</span>
+                    </li>
+                    <li class="stats-item">
+                        <span class="stats-label">Catalogue Films</span>
+                        <span class="stats-value">1682</span>
+                    </li>
+                    <li class="stats-item">
+                        <span class="stats-label">Note Moyenne</span>
+                        <span class="stats-value">3.53/5</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Distribution Chart Table -->
+            <div class="card">
+                <h2>Distribution des Notes</h2>
+                <table>
+                    <thead>
+                        <tr><th>Note</th><th>Nombre</th><th>%</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1 ⭐</td><td>6,110</td><td>6.11%</td></tr><tr><td>2 ⭐</td><td>11,370</td><td>11.37%</td></tr><tr><td>3 ⭐</td><td>27,145</td><td>27.15%</td></tr><tr><td>4 ⭐</td><td>34,174</td><td>34.17%</td></tr><tr><td>5 ⭐</td><td>21,201</td><td>21.2%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="card" style="grid-column: span 1;">
+                <h2>Top Pick pour User 1</h2>
+                <table>
+                    <thead>
+                        <tr><th>Film</th><th>Confiance</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Kicking and Screaming (1995)</td><td><span style="color:#27ae60">7.01</span></td></tr><tr><td>House of Yes, The (1997)</td><td><span style="color:#27ae60">6.16</span></td></tr><tr><td>Pather Panchali (1955)</td><td><span style="color:#27ae60">6.03</span></td></tr><tr><td>Ruling Class, The (1972)</td><td><span style="color:#27ae60">5.72</span></td></tr><tr><td>Chungking Express (1994)</td><td><span style="color:#27ae60">5.64</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- GraphX Similarities -->
+            <div class="card" style="grid-column: span 1;">
+                <h2>Profils Similaires</h2>
+                <table>
+                    <thead>
+                        <tr><th>User ID</th><th>Match</th><th>Films Communs</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>#92</td><td>34.4%</td><td>169</td></tr><tr><td>#64</td><td>30.0%</td><td>109</td></tr><tr><td>#59</td><td>29.5%</td><td>149</td></tr><tr><td>#94</td><td>29.5%</td><td>153</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="footer-banner">
+            <h3>Pipeline Déployé avec Succès</h3>
+            <p>Tous les composants de l'infrastructure Big Data sont opérationnels.</p>
+            <div class="step-list">
+                <div class="step-item">✅ Data Ingestion</div>
+                <div class="step-item">✅ Spark ETL</div>
+                <div class="step-item">✅ MLlib ALS</div>
+                <div class="step-item">✅ GraphX Analysis</div>
+                <div class="step-item">✅ Dashboard Ready</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

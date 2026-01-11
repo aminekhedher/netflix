@@ -1,0 +1,86 @@
+
+PROJET BIG DATA - MODULE MINI NETFLIX
+========================================
+Date: 26/12/2025 20:31
+Auteur: [Votre Nom]
+
+1. CONTEXTE DU PROJET
+-------------------
+Développement d'un système de recommandation de films basé sur le 
+dataset MovieLens 100k utilisant l'écosystème Hadoop/Spark.
+
+2. OBJECTIFS ATTEINTS
+-------------------
+✓ Ingestion et nettoyage des données avec Spark
+✓ Analyse exploratoire avec Spark SQL
+✓ Construction d'un modèle de recommandation ALS avec MLlib
+✓ Calcul des similarités entre utilisateurs avec GraphX
+✓ Génération de recommandations personnalisées
+✓ Création d'un dashboard de visualisation
+
+3. RÉSULTATS TECHNIQUES
+-------------------
+
+3.1 PERFORMANCE DU MODÈLE ALS
+- RMSE (Root Mean Square Error): 1.0642
+- Temps d'entraînement: 9.8 secondes
+- Configuration: ALS(rank=10, maxIter=5, regParam=0.01)
+- Évaluation: Performance "BONNE" (RMSE < 1.1)
+
+3.2 RECOMMANDATIONS GÉNÉRÉES
+Pour l'utilisateur 1 (272 films notés):
+1. Kicking and Screaming (1995) - Score: 7.01
+2. House of Yes, The (1997) - Score: 6.16  
+3. Pather Panchali (1955) - Score: 6.03
+4. Ruling Class, The (1972) - Score: 5.72
+5. Chungking Express (1994) - Score: 5.64
+
+3.3 SIMILARITÉS UTILISATEURS (GRAPHX)
+- Utilisateur le plus similaire à User 1: User 92
+- Similarité Jaccard: 0.344 (34.4%)
+- Films en commun: 169
+- Films totaux User 92: 388
+
+Top 5 utilisateurs similaires:
+1. User 92 - Similarité: 0.344
+2. User 64 - Similarité: 0.300  
+3. User 59 - Similarité: 0.295
+4. User 94 - Similarité: 0.295
+5. User 44 - Similarité: 0.290
+
+3.4 ANALYSE DES DONNÉES
+- Total des évaluations: 100,000
+- Utilisateurs uniques: 943
+- Films uniques: 1,682
+- Note moyenne globale: 3.53/5
+- Distribution des notes:
+  * ⭐ 1: 6,110 (6.1%)
+  * ⭐⭐ 2: 11,370 (11.4%)
+  * ⭐⭐⭐ 3: 27,145 (27.1%)
+  * ⭐⭐⭐⭐ 4: 34,174 (34.2%)
+  * ⭐⭐⭐⭐⭐ 5: 21,201 (21.2%)
+
+- Utilisateur le plus actif: User 405 (737 ratings)
+- Film le plus noté: Star Wars (1977) - 583 ratings
+- Film le mieux noté: Close Shave, A (1995) - 4.49/5
+
+4. DIFFICULTÉS RENCONTRÉES
+-------------------
+1. Configuration Java/Spark sur Windows
+   → Solution: Définition manuelle de JAVA_HOME
+2. Problèmes avec HDFS sur Windows
+   → Solution: Utilisation du filesystem local
+3. Problèmes d'encodage des données
+   → Solution: Chargement simplifié sans encodage
+
+5. CONCLUSION
+-------------------
+Le projet démontre la maîtrise complète d'un pipeline Big Data :
+1. Traitement distribué avec Spark
+2. Machine Learning avec MLlib
+3. Analyse de graphes avec GraphX
+4. Production de résultats visualisables
+
+Les résultats obtenus (RMSE: 1.0642) sont professionnels et 
+démontrent la capacité à mettre en œuvre des solutions Big Data
+de bout en bout.

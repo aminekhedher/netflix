@@ -1,0 +1,34 @@
+# Core Python
+python==3.9
+
+# Big Data & Spark
+pyspark==3.5.0
+findspark==2.0.1
+
+# Data Processing
+pandas==2.0.3
+numpy==1.24.3
+scipy==1.11.1
+
+# Graph Processing
+networkx==3.1
+
+# ML & Evaluation
+scikit-learn==1.3.0
+
+# Visualization
+matplotlib==3.7.2
+seaborn==0.12.2
+plotly==5.17.0
+
+# Utilities
+jupyter==1.0.0
+ipython==8.14.0
+tqdm==4.65.0
+
+# Web/API
+flask==2.3.2
+requests==2.31.0
+
+# Testing
+pytest==7.4.0
